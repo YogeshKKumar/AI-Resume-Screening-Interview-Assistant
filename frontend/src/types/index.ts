@@ -1,0 +1,6 @@
+export type Role = "admin" | "hr" | "recruiter";
+export interface User { id: string; email: string; full_name: string; role: Role; is_active: boolean; is_verified: boolean }
+export interface Candidate { id: string; name: string; email?: string; phone?: string; total_experience: number; current_company?: string; job_titles: string[]; tags: string[]; status: string; is_pinned: boolean; skills: { id: string; name: string; years?: number }[]; created_at: string }
+export interface Job { id: string; title: string; department: string; required_skills: string[]; preferred_skills: string[]; minimum_experience: number; maximum_experience?: number; location: string; employment_type: string; salary_range?: string; description: string; responsibilities: string[]; qualifications: string[]; status: string; created_at: string }
+export interface Page<T> { items: T[]; total: number; page: number; size: number }
+export interface Dashboard { cards: { label: string; value: string | number; delta: number }[]; top_skills: { name: string; value: number }[]; hiring_trends: { date: string; candidates: number }[]; recent_uploads: { filename: string; created_at: string }[]; active_recruiters: { name: string; value: number }[]; experience_distribution: { years: number; value: number }[] }
